@@ -66,6 +66,12 @@ out=$(run mem:$HR,2 poke:$JF,04 frames:24 mem:$HR,2 poke:$JF,01 frames:36 mem:$H
 check "walks left: $(echo "$out" | bytes $HR 1) -> $(echo "$out" | bytes $HR 2)" "[ $(echo "$out" | bytes $HR 2) = 0D1B ]"
 check "climbs the ladder: -> $(echo "$out" | bytes $HR 3)" "[ $(echo "$out" | bytes $HR 3) = 0A1B ]"
 
+# 3b. A joystick on an Alice/Extension Multiport moves him too: held left
+#     on its left port, then on its right port (the emulator's mpjoy:).
+out=$(run mpjoy:0,04 frames:24 mpjoy:0,00 frames:4 mem:$HR,2 mpjoy:1,08 frames:12 mpjoy:1,00 frames:4 mem:$HR,2)
+check "a Multiport joystick: left port left -> $(echo "$out" | bytes $HR 1), right port right -> $(echo "$out" | bytes $HR 2)" \
+      "[ $(echo "$out" | bytes $HR 1) = 0D1B ] && [ $(echo "$out" | bytes $HR 2) = 0D1D ]"
+
 # 4. The guard waits for the hero's first move.
 out=$(run mem:$G0R,2 frames:240 mem:$G0R,2 poke:$JF,04 frames:4 poke:$JF,00 frames:60 mem:$G0R,2)
 g1=$(echo "$out" | bytes $G0R 1); g2=$(echo "$out" | bytes $G0R 2); g3=$(echo "$out" | bytes $G0R 3)

@@ -15,8 +15,8 @@ upward, level after level, while the guards close in.  Built on
 `release/` has the game: copy `GEODE.BIN` and `LEVELS.DAT` to the SD card
 and type `RUNM"GEODE"`.  `release/geoderunner.pdf` has the rules on one
 page.  A and S walk, W and Z climb, SPACE digs (hold A or S with it to
-choose the side), BREAK gives up a level.  A PiKey-10's joystick works
-too.  Collect every geode, then climb the exit ladder out; finishing
+choose the side), BREAK gives up a level.  A joystick works too, through
+a PiKey-10 or either port of an Alice Multiport.  Collect every geode, then climb the exit ladder out; finishing
 level 150 earns a proper celebration.
 
 ## Building
